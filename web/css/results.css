@@ -1,0 +1,287 @@
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.bar,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bar {
+  justify-content: space-between;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 245px;
+  padding: 16px;
+  color: var(--muted);
+  background: radial-gradient(#dde5ef 0.8px, transparent 1px) 0 0/14px 14px;
+}
+.stage img,
+.stage video,
+.stage #imagePreview {
+  max-height: 210px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+.stage p,
+#stats {
+  background: white;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 13px;
+}
+#results,
+#formatsPanel {
+  margin-top: 20px;
+}
+#results .panel-head {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tools {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.tools select,
+.tools input {
+  width: auto;
+  max-width: 170px;
+  min-height: 34px;
+  padding: 7px;
+}
+#summary,
+#query {
+  margin-right: auto;
+}
+#summary {
+  color: var(--muted);
+}
+.scroll {
+  overflow: auto;
+  max-height: 440px;
+  border-top: 1px solid var(--line);
+}
+#grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+#grid :is(td, th) {
+  padding: 12px;
+  white-space: pre;
+  max-width: 330px;
+  overflow: auto;
+  text-align: left;
+}
+#grid th {
+  position: sticky;
+  top: 0;
+  background: #f5f8fc;
+  z-index: 2;
+}
+#grid th button {
+  resize: horizontal;
+  overflow: auto;
+  display: block;
+  min-width: 55px;
+  text-align: left;
+  color: #465975;
+}
+#grid tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 1;
+}
+#grid th:first-child {
+  z-index: 3;
+}
+#grid tr:hover td,
+#grid tr:has(input:checked) td {
+  background: #eff5ff;
+}
+#results input[type="checkbox"] {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--primary);
+}
+.ok,
+.bad,
+.warn {
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ok {
+  background: #e4f7ef;
+  color: #146548;
+}
+.bad {
+  background: #fff0ef;
+  color: #ad2e25;
+}
+.warn {
+  background: #fff4db;
+  color: #855509;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+#columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+}
+#columns label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-direction: row;
+}
+#formatsPanel summary {
+  padding: 16px;
+}
+#printArea {
+  display: none;
+}
+@media (max-width: 800px) {
+  .two-col,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tools {
+    padding: 10px;
+  }
+  .stage {
+    min-height: 140px;
+  }
+}
+@media print {
+  body > *:not(#printArea) {
+    display: none !important;
+  }
+  #printArea {
+    display: block;
+  }
+  #printArea td {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+    padding: 3px;
+  }
+  #printArea img {
+    max-width: 130px;
+  }
+  #printArea tr {
+    break-inside: avoid;
+  }
+  @page {
+    size: landscape;
+  }
+}
+#labels {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+@media screen {
+  body.dark {
+    --bg: #101928;
+    --ink: #edf3ff;
+    --muted: #a7bad3;
+    --line: #36465c;
+    --primary: #90baff;
+    background: var(--bg);
+    color: var(--ink);
+    color-scheme: dark;
+  }
+  .dark
+    :is(
+      .panel,
+      .topbar,
+      input,
+      select,
+      textarea,
+      .btn,
+      .stage p,
+      #stats,
+      .stage,
+      th,
+      td,
+      .metric-grid > div,
+      .payload,
+      .table-foot,
+      .dropzone
+    ),
+  .dark #grid :is(th, td, tr > :first-child) {
+    background: #19283c;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .dark
+    :is(
+      label,
+      h1,
+      h2,
+      h3,
+      .crumb strong,
+      .icon-btn,
+      .text-btn,
+      .metric-grid strong
+    ),
+  .dark #grid th button {
+    color: #d6e6ff;
+  }
+  .dark .primary {
+    background: #2459cb;
+    color: white;
+  }
+  .dark #grid tr:hover td,
+  .dark #grid tr:has(input:checked) td {
+    background: #263c59;
+  }
+}
+@media (max-width: 700px) {
+  .preview-badge,
+  .crumb {
+    display: none;
+  }
+}
+@media print {
+  #printArea.labels {
+    display: grid;
+  }
+  .labels article {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    break-inside: avoid;
+    border: 1px dashed #ccc;
+    padding: 3mm;
+  }
+  #printArea.labels img {
+    max-width: 100%;
+    height: 75%;
+    object-fit: contain;
+  }
+  .labels small {
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+}
