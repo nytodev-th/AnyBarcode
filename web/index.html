@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AnyBarcode · Workspace</title><link rel="stylesheet" href="css/app.css"><script defer src="js/app.js"></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><strong>AnyBarcode</strong><small>Barcode workspace</small></div></div>
+  <nav aria-label="Main navigation"><div class="nav-label">WORKSPACE</div>
+    <button class="nav" data-page="generator"><span class="nav-icon">▦</span><span>Generator</span></button>
+    <button class="nav" data-page="reader"><span class="nav-icon">⌗</span><span>Reader</span></button>
+    <button class="nav active" data-page="designer"><span class="nav-icon">▤</span><span>Format Designer</span></button>
+    <button class="nav" data-page="history"><span class="nav-icon">◷</span><span>History</span></button>
+  </nav>
+  <div class="side-bottom"><span class="status-dot"></span><div><strong>Local workspace</strong><small>UI preview · No server required</small></div></div>
+</aside>
+<div class="main">
+<header class="topbar"><button id="collapse" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Format Designer</strong></div><div class="top-end"><span class="preview-badge">UI PREVIEW</span><span class="avatar" title="Local user">A</span></div></header>
+<main>
+<section id="designer" class="page">
+<div class="page-heading"><div><h1>Format Designer</h1><p>Define the structure of your barcode data and reuse it across workflows.</p></div><div class="actions"><button class="btn" id="import">↑ Import JSON</button><button class="btn" id="export">↓ Export JSON</button><button class="btn primary" id="save">Save format</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+<div class="designer-grid">
+<div class="work-column">
+<section class="panel"><div class="panel-head"><h2>Format settings</h2><button class="text-btn" id="newFormat">+ New format</button></div><div class="settings"><label>Format name<input id="formatName" value="WMS Receiving Label"></label><label>Barcode type<select id="barcodeType"><option value="QR_CODE">QR Code</option><option value="CODE_39">Code 39</option></select></label><label>Saved formats<select id="savedFormats"><option value="">Current draft</option></select></label></div></section>
+<section class="panel fields-panel"><div class="panel-head"><div><h2>Field definition <span class="count" id="fieldCount">4</span></h2><p>Configure fixed-length fields, alignment and padding.</p></div><button class="btn small" id="addField">+ Add field</button></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Field name</th><th scope="col">Type</th><th scope="col">Length</th><th scope="col">Alignment</th><th scope="col">Padding</th><th scope="col">Position</th><th scope="col">Actions</th></tr></thead><tbody id="fields"></tbody></table></div>
+<div class="table-foot"><span>Length is measured in characters.</span><strong id="totalTable">Total: 68 characters</strong></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Test input</h2><p>Enter sample data to validate the format.</p></div><button class="text-btn" id="resetValues">Clear values</button></div><div class="test-grid" id="testInputs"></div></section>
+</div>
+<aside class="preview-column">
+<section class="panel preview-panel"><div class="panel-head"><div><h2>Live format preview</h2><p>Output updates as you edit.</p></div><span class="live-dot" title="Live"></span></div><div class="preview-body">
+<div class="metric-grid"><div><span>Total length</span><strong id="totalLength">68</strong><small>characters</small></div><div><span>Fields</span><strong id="totalFields">4</strong><small>configured</small></div></div>
+<h3>Data structure</h3><div id="structure" class="structure"></div><div id="legend" class="legend"></div>
+<h3>Encoded content <button class="text-btn" id="copyOutput">Copy</button></h3><div id="payload" class="payload" aria-live="polite"></div><div id="metrics" class="muted"></div><div id="validation" class="validation" role="status"></div>
+<button id="useFormat" class="btn primary wide">Use format in Generator →</button>
+</div></section>
+<section class="panel note"><strong>Fixed-length formatting</strong><p>Each field is padded to its defined length. Spaces are visualized as dots in the preview; copied content retains the actual spaces.</p></section>
+</aside></div></section>
+<section id="generator" class="page" hidden><div class="page-heading"><div><h1>Generator</h1><p>Create QR Codes and Code 39 barcodes from text or a saved format.</p></div><button class="btn" data-go="designer">Edit format</button></div><div class="two-col"><section class="panel"><div class="panel-head"><h2>Barcode input</h2></div><div class="panel-body form-stack"><label>Barcode type<select id="genType"><option value="QR_CODE">QR Code</option><option value="CODE_39">Code 39</option></select></label><label>Content<textarea id="genContent" rows="7" placeholder="Enter text to encode"></textarea></label><div class="inline-stats"><span id="genCount">0 characters</span><span id="genBytes">0 bytes</span></div><div id="genValidation" role="status" class="muted"></div><button class="btn primary" id="generate" disabled>Generate barcode</button><p class="muted">Barcode engine will be connected after UI approval.</p></div></section><section class="panel"><div class="panel-head"><h2>Barcode preview</h2></div><div class="placeholder"><span class="large-icon">▦</span><strong>No barcode yet</strong><p>Generated images and export options will appear here.</p></div></section></div></section>
+<section id="reader" class="page" hidden><div class="page-heading"><div><h1>Reader</h1><p>Read barcode content from an image or camera.</p></div></div><div class="two-col"><section class="panel"><div class="panel-head"><h2>Image source</h2></div><div class="panel-body"><div class="dropzone" id="dropzone"><span class="large-icon">↑</span><strong>Drop an image here</strong><p>PNG, JPG or WebP</p><button class="btn" id="chooseImage">Browse image</button><input type="file" id="imageFile" accept="image/*" hidden></div><img id="imagePreview" alt="Selected image" hidden><p id="fileInfo" class="muted" role="status"></p><button class="btn" disabled>Start camera</button><p class="muted">Image selection and preview work. Decoding and camera scanning await the barcode engine.</p></div></section><section class="panel"><div class="panel-head"><h2>Scan result</h2></div><div class="placeholder"><span class="large-icon">⌗</span><strong>No results yet</strong><p>Detected content, format and character count will appear here.</p></div></section></div></section>
+<section id="history" class="page" hidden><div class="page-heading"><div><h1>History</h1><p>Review saved format activity on this device.</p></div></div><section class="panel"><div class="panel-head"><h2>Saved formats</h2><button class="btn small" data-go="designer">Manage formats</button></div><div id="historyList" class="panel-body"></div></section></section>
+</main></div></div>
+<div id="toast" role="status" hidden></div>
+</body></html>
